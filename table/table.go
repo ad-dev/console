@@ -7,7 +7,6 @@ import (
 	"os"
 	"strconv"
 	"strings"
-	"unicode/utf8"
 
 	"github.com/ad-dev/console"
 	"github.com/ad-dev/console/table/aggregator"
@@ -261,12 +260,12 @@ func (t *AsciiTable) formatCell(l location, str string) string {
 		truncate = t.truncateCells[l.col]
 	}
 
-	cellLen := utf8.RuneCountInString(str)
+	cellLen := console.StringWidth(str)
 	ce := t.getCustomElement(l.row, l.col)
 
 	if ce == nil {
 		if truncate && cellLen > int(t.cellWidth) {
-			tr := []rune(str)[:int(t.cellWidth)-utf8.RuneCountInString(truncatedTextIndicator)]
+			tr := []rune(str)[:int(t.cellWidth)-console.StringWidth(truncatedTextIndicator)]
 			str = fmt.Sprintf("%s%s", string(tr), truncatedTextIndicator)
 		}
 	} else {
@@ -328,7 +327,7 @@ func (t *AsciiTable) displayRow(originalRowIndex int, row []string, cellWidths [
 				pd = t.paddings[j]
 			}
 
-			cellLen := utf8.RuneCountInString(row[j])
+			cellLen := console.StringWidth(row[j])
 
 			if cl, found := t.customCellWidths[originalRowIndex][j]; found && cl < cellLen {
 				cellLen = cl
@@ -336,7 +335,6 @@ func (t *AsciiTable) displayRow(originalRowIndex int, row []string, cellWidths [
 
 			if ce := t.getCustomElement(originalRowIndex, j); ce != nil {
 				cellLen = ce.Len()
-
 			}
 
 			padding := int(cellWidth) - cellLen + int(t.innerCellSpacing)
@@ -439,7 +437,7 @@ func (t *AsciiTable) getColWidths() []uint {
 		cellWidths[i] = t.cellWidth
 		for ri, row := range t.rows {
 			if i < len(row) {
-				cw = len(row[i])
+				cw = console.StringWidth(row[i])
 				t.Lock()
 				if ccw, defined := t.customCellWidths[ri][i]; defined && ccw > cw {
 					cw = ccw
@@ -456,13 +454,13 @@ func (t *AsciiTable) getColWidths() []uint {
 			}
 		}
 		if len(t.header) > i {
-			cw := len(t.header[i])
+			cw := console.StringWidth(t.header[i])
 			if cw > int(cellWidths[i]) {
 				cellWidths[i] = uint(cw)
 			}
 		}
 		if len(t.footer) > i {
-			cw := len(t.footer[i])
+			cw := console.StringWidth(t.footer[i])
 			if cw > int(cellWidths[i]) {
 				cellWidths[i] = uint(cw)
 			}

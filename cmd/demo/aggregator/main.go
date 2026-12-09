@@ -14,7 +14,6 @@ import (
 func main() {
 	t := table.New(20, false, os.Stdout)
 	t.AddHeader([]string{"h1", "h2"})
-	t.SetTruncateAllCells(true)
 	t.AddAnyRow([]any{11, 15})
 	t.AddAnyRow([]any{14, 18})
 	t.AddAnyRow([]any{05, 56})
@@ -24,13 +23,15 @@ func main() {
 	t.AddAnyRow([]any{aggregator.AvgVertcally().SetPrecision(3)})
 	t.AddAnyRow([]any{aggregator.MinVertcally().SetPrecision(3)})
 	t.AddAnyRow([]any{aggregator.MaxVertcally().SetPrecision(3)})
-	t.AddAnyRow([]any{"mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm"})
-	t.AddAnyRow([]any{"mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm", "2"})
-	t.AddAnyRow([]any{"mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm", "3"})
-	t.AddAnyRow([]any{"mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm"})
-	t.AddAnyRow([]any{"mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm"})
-	t.AddAnyRow([]any{"mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm"})
-	t.AddAnyRow([]any{textstyle.NewHyperlink("http://tekstai.xad.lt/", "Tekstai mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm")})
+	t.AddAnyRow([]any{"mmmmmmmmmmmmmmmmmmmmmmmmmmm"})
+	t.AddAnyRow([]any{"mmmmmmmmmmm", "2"})
+	t.AddAnyRow([]any{"mmmmmmmmmmmm", "3"})
+	t.AddAnyRow([]any{"mxm!"})
+	t.AddAnyRow([]any{"m🧅🧅m!"})
+	t.AddAnyRow([]any{"mmmmmm"})
+	t.AddAnyRow([]any{"m🧅✔m!"})
+	t.AddAnyRow([]any{"m"})
+	t.AddAnyRow([]any{textstyle.NewHyperlink("http://tekstai.xad.lt/", "Tekstai m🧅!")})
 	t.SetCellFormatter(
 		0,
 		0,

@@ -13,7 +13,7 @@ func (h *hyperlink) Truncate(l int) string {
 	if l > -1 {
 		h.len = l
 	}
-	return formatHyperlink(h.url, h.title, l-utf8.RuneCountInString(h.ti))
+	return formatHyperlink(h.url, h.title, l-console.StringWidth(h.ti))
 }
 
 func (h *hyperlink) String() string {
@@ -30,7 +30,7 @@ func FormatHyperlink(url, title string) string {
 
 func formatHyperlink(url, title string, l int) string {
 
-	bb := make([]byte, len(url)+utf8.RuneCountInString(title))
+	bb := make([]byte, len(url)+console.StringWidth(title))
 	bb = append(bb[:0], []byte{ESC, ']', Hyperlink, ';', ';'}...)
 	for _, c := range url {
 		bb = append(bb, byte(c))
@@ -41,8 +41,8 @@ func formatHyperlink(url, title string, l int) string {
 		title = string([]rune(title)[:l])
 	}
 
-	for _, c := range title {
-		bb = append(bb, byte(c))
+	for _, c := range []rune(title) {
+		bb = utf8.AppendRune(bb, c)
 	}
 	bb = append(bb, []byte{ESC, ']', Hyperlink, ';', ';', ESC, '\\'}...)
 	return string(bb)
@@ -50,7 +50,7 @@ func formatHyperlink(url, title string, l int) string {
 
 func NewHyperlink(url, title string) console.TextElement {
 	return &hyperlink{
-		len:   utf8.RuneCountInString(title),
+		len:   console.StringWidth(title),
 		url:   url,
 		title: title,
 	}
