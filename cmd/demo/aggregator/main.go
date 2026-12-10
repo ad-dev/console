@@ -27,11 +27,12 @@ func main() {
 	t.AddAnyRow([]any{"mmmmmmmmmmm", "2"})
 	t.AddAnyRow([]any{"mmmmmmmmmmmm", "3"})
 	t.AddAnyRow([]any{"mxm!"})
-	t.AddAnyRow([]any{"m🧅🧅m!"})
-	t.AddAnyRow([]any{"mmmmmm"})
-	t.AddAnyRow([]any{"m🧅✔m!"})
-	t.AddAnyRow([]any{"m"})
-	t.AddAnyRow([]any{textstyle.NewHyperlink("http://tekstai.xad.lt/", "Tekstai m🧅!")})
+	t.AddAnyRow([]any{"m🧅😀🧅世界😼m!"})
+	t.AddAnyRow([]any{"mmmmm🐕🦓"})
+	t.AddAnyRow([]any{"m🧅✔👨‍👩‍👧‍👦✔️✔m!"})
+	t.AddAnyRow([]any{"界😼👨‍👩‍👧‍👦☺️"})
+	t.AddAnyRow([]any{"✔" + string(console.EmojiVariationSelector) + "\u00A0!"})
+	t.AddAnyRow([]any{textstyle.NewHyperlink("http://tekstai.xad.lt/", "Tekstai m🧅✔️!")})
 	t.SetCellFormatter(
 		0,
 		0,
