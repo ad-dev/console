@@ -46,6 +46,6 @@ type AsciiTable struct {
 }
 
 type (
-	AnyValue    struct{ v any }
-	ValueChange struct{ v1, v2 any }
+	AnyValue    struct{ V any }
+	ValueChange struct{ V1, V2 any }
 )

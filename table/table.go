@@ -766,7 +766,7 @@ func (t *AsciiTable) addBorderInbetweenRows(rowIndex int) bool {
 					cvf1 = true
 				}
 
-				if vt.v1 == nil && vt.v2 == nil && cvf0 && cvf1 && cv0 != cv1 {
+				if vt.V1 == nil && vt.V2 == nil && cvf0 && cvf1 && cv0 != cv1 {
 					fc = true
 				}
 
