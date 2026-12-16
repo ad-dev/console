@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"os"
 	"strconv"
+	"strings"
 
 	"github.com/ad-dev/console"
 	"github.com/ad-dev/console/table"
@@ -12,8 +13,10 @@ import (
 )
 
 func main() {
-	t := table.New(20, false, os.Stdout)
+	var maxColumnWidth uint = 20
+	t := table.New(maxColumnWidth, false, os.Stdout)
 	t.AddHeader([]string{"h1", "h2"})
+	t.SetTruncateAllCells(true)
 	t.AddAnyRow([]any{11, 15})
 	t.AddAnyRow([]any{14, 18})
 	t.AddAnyRow([]any{05, 56})
@@ -30,7 +33,7 @@ func main() {
 	t.AddAnyRow([]any{"m🧅😀🧅世界😼m!"})
 	t.AddAnyRow([]any{"mmmmm🐕🦓"})
 	t.AddAnyRow([]any{"m🧅✔👨‍👩‍👧‍👦✔️✔m!"})
-	t.AddAnyRow([]any{"界😼👨‍👩‍👧‍👦☺️"})
+	t.AddAnyRow([]any{"界😼👨‍👩‍👧‍👦☺️🟃🟟e\u0301"})
 	t.AddAnyRow([]any{"✔" + string(console.EmojiVariationSelector) + "\u00A0!"})
 	t.AddAnyRow([]any{textstyle.NewHyperlink("http://tekstai.xad.lt/", "Tekstai m🧅✔️!")})
 	t.SetCellFormatter(
@@ -54,5 +57,11 @@ func main() {
 		table.NewCell(table.AnyIndex, 2, table.ValueChange{}),
 	)
 
+	mcwStr := fmt.Sprint(maxColumnWidth)
+	l := len(mcwStr)
+	fmt.Printf(
+		" <%s>\n",
+		strings.Repeat("-", int(maxColumnWidth)/2-l-1)+" "+mcwStr+" "+strings.Repeat("-", int(maxColumnWidth)/2-l-1),
+	)
 	t.Display()
 }
