@@ -1,18 +1,20 @@
 package console
 
 import (
+	"regexp"
 	"unicode"
 )
 
 const (
-	ZeroWidthSpace         = '\u200B'
-	ZeroWidthNonJoiner     = '\u200C'
-	ZeroWidthJoiner        = '\u200D'
-	LRM                    = '\u200E'
-	RLM                    = '\u200F'
-	WordJoiner             = '\u2060'
-	BOM                    = '\uFEFF'
-	EmojiVariationSelector = '\uFE0F'
+	ZeroWidthSpace         rune = '\u200B'
+	ZeroWidthNonJoiner     rune = '\u200C'
+	ZeroWidthJoiner        rune = '\u200D'
+	LRM                    rune = '\u200E'
+	RLM                    rune = '\u200F'
+	WordJoiner             rune = '\u2060'
+	BOM                    rune = '\uFEFF'
+	EmojiVariationSelector rune = '\uFE0F'
+	LightCheckMark         rune = 0x1F5F8
 )
 
 type UTFRange struct {
@@ -34,6 +36,8 @@ var UTFRangesList = []UTFRange{
 					{0x1F321, 0x1F329, 1}, // Weather symbols 1
 					{0x1F32A, 0x1F32C, 1}, // Weather symbols 2
 					{0x1F5F8, 0x1F5F8, 1}, // 🗸
+					{0x1FBB1, 0x1FBB2, 1}, // inverse check mark
+					{0x1FB00, 0x1FBFF, 1}, // symbols for legacy computing
 					{0x2190, 0x21FF, 1},
 					{0x231C, 0x2328, 1},
 					{0x2330, 0x23E8, 1},
@@ -47,7 +51,7 @@ var UTFRangesList = []UTFRange{
 
 	{
 		Ranges: []*unicode.RangeTable{
-			unicode.Han, // CJK Unified Ideographs (e.g., 世, 界)
+			//unicode.Han, // CJK Unified Ideographs (e.g., 世, 界)
 			//unicode.Hiragana, // Japanese Hiragana
 			//unicode.Katakana, // Japanese Katakana
 			//unicode.Hangul,   // Korean Hangul
@@ -119,6 +123,16 @@ func runeWidth(r rune) int {
 
 func StringWidth(s string) int {
 	l := 0
+	rg, e := regexp.Compile(
+		`\x1b\[[0-?]*[ -/]*[@-~]` + // CSI: colors, cursor movement
+			`|\x1b\][^\x07\x1b]*(?:\x07|\x1b\\)` + // OSC: titles, hyperlinks
+			`|\x1b[PX^_][^\x1b]*\x1b\\` + // DCS, SOS, PM, APC
+			`|\x1b[ -/]*[0-~]`) // other short sequences)
+
+	if e == nil {
+		s = rg.ReplaceAllString(s, "")
+	}
+
 	for _, r := range s {
 		l += runeWidth(r)
 	}

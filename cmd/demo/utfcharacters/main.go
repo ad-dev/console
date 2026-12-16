@@ -7,6 +7,7 @@ import (
 
 	"github.com/ad-dev/console"
 	"github.com/ad-dev/console/table"
+	"github.com/ad-dev/console/textstyle"
 )
 
 func main() {
@@ -76,6 +77,16 @@ func main() {
 			}
 		}
 	}
+	t.AddAnyRow([]any{console.StringWidth(textstyle.NewTextInStyle(string(console.LightCheckMark), textstyle.ColorForegroundDarkGreen).String())})
+	t.AddAnyRow(
+		[]any{
+			textstyle.NewHyperlink(
+				"https://github.com/ad-dev/console/blob/master/cmd/demo/utfcharacters/main.go",
+				textstyle.FormatString("link to this code on GitHub", textstyle.ColorForegroundRed, textstyle.ColorBackgroundLightGray)+" "+string(console.LightCheckMark),
+			),
+		},
+	)
+	t.AddAnyRow([]any{textstyle.NewTextInStyle(string(console.LightCheckMark), textstyle.ColorForegroundDarkGreen)})
 
 	t.Display()
 }

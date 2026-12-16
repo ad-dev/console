@@ -2,6 +2,7 @@ package textstyle
 
 import (
 	"strconv"
+	"unicode/utf8"
 
 	"github.com/ad-dev/console"
 )
@@ -39,7 +40,11 @@ func formatString(text string, l int, codes ...byte) string {
 		bb = append(bb, ';')
 	}
 	bb[len(bb)-1] = 'm'
-	bb = append(bb, []byte(text)...)
+
+	for _, c := range []rune(text) {
+		bb = utf8.AppendRune(bb, c)
+	}
+
 	bb = append(bb, []byte{ESC, '[', '0', 'm'}...)
 	return string(bb)
 }
