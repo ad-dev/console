@@ -811,7 +811,7 @@ func checkStyle(s console.Style, err error) error {
 func New(cellWidth uint, addRowDiv bool, dest *os.File) *AsciiTable {
 
 	t := &AsciiTable{
-		cellWidth:        cellWidth,
+		cellWidth:        cellWidth - DefaultInnerCellSpacing*2,
 		addRowDiv:        addRowDiv,
 		dest:             dest,
 		defaultPadding:   PadRight,
