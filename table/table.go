@@ -65,6 +65,8 @@ func (t *AsciiTable) convertAnyRow(row []any) ([]string, error) {
 		}
 
 		switch c := c.(type) {
+		case nil:
+			r[i] = ""
 		case string:
 			r[i] = c
 		case Hex:
