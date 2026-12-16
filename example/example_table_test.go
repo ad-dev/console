@@ -10,7 +10,7 @@ import (
 
 func Example() {
 
-	t := table.New(8, false, os.Stdout)
+	t := table.New(10, false, os.Stdout)
 	t.AddHeader([]string{"h1", "h2"})
 	t.SetCellTruncate(0, true)
 	t.SetDefaultPadding(table.PadLeft)
@@ -37,7 +37,7 @@ func Example() {
 
 func ExampleAsciiTable_SetTheme() {
 
-	t := table.New(6, false, os.Stdout)
+	t := table.New(8, false, os.Stdout)
 	t.AddHeader([]string{"h1", "h2", "long header title lllllllllllllllllll"})
 	t.SetDefaultPadding(table.PadLeft)
 	t.AddRow([]string{"1", "2", "3\n42\n00"})
@@ -57,7 +57,7 @@ func ExampleAsciiTable_SetTheme() {
 	t.Display()
 
 	fmt.Printf("\nTable with one row\n")
-	t = table.New(6, false, os.Stdout)
+	t = table.New(8, false, os.Stdout)
 	t.SetTheme(table.OldSchool)
 	t.SetDefaultPadding(table.PadLeft)
 	t.AddHeader([]string{"h1", "h2", "long header title lllllllllllllllllll"})

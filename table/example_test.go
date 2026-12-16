@@ -9,7 +9,7 @@ import (
 
 func Example() {
 
-	t := table.New(8, false, os.Stdout)
+	t := table.New(10, false, os.Stdout)
 	t.AddHeader([]string{"h1", "h2"})
 	t.SetDefaultPadding(table.PadLeft)
 	t.AddRow([]string{"1", "2", "3\n42\n00"})
@@ -30,7 +30,7 @@ func Example() {
 
 func ExampleAsciiTable_SetBodyStyle() {
 
-	t := table.New(8, false, os.Stdout)
+	t := table.New(10, false, os.Stdout)
 	t.AddHeader([]string{"h1", "h2"})
 	t.SetDefaultPadding(table.PadLeft)
 	t.AddRow([]string{"1", "2", "3\n42\n00"})
