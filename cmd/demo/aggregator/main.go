@@ -32,10 +32,20 @@ func main() {
 	t.AddAnyRow([]any{"mxm!"})
 	t.AddAnyRow([]any{"m🧅😀🧅世界😼m!"})
 	t.AddAnyRow([]any{"mmmmm🐕🦓"})
-	t.AddAnyRow([]any{"m🧅✔👨‍👩‍👧‍👦✔️✔m!"})
+	t.AddAnyRow(
+		[]any{
+			"m🧅✔👨‍👩‍👧‍👦✔️✔m!",
+			textstyle.NewTextInStyle("RED", textstyle.ColorForegroundRed).String() + "\n" +
+				textstyle.NewTextInStyle("GREEN", textstyle.ColorForegroundGreen).String() + "\n" +
+				textstyle.NewTextInStyle("BLUE", textstyle.ColorForegroundBlue).String() + "\n" +
+				textstyle.NewTextInStyle("✔"+string(console.EmojiVariationSelector)+"\u00A0!", textstyle.ColorForegroundBlue).String() + "\n",
+			textstyle.NewTextInStyle(textstyle.NewHyperlink("http://xad.lt/", "LINK🧅✔️!").String(), textstyle.ColorForegroundOrange).String(),
+		},
+	)
 	t.AddAnyRow([]any{"界😼👨‍👩‍👧‍👦☺️🟃🟟e\u0301"})
 	t.AddAnyRow([]any{"✔" + string(console.EmojiVariationSelector) + "\u00A0!"})
 	t.AddAnyRow([]any{textstyle.NewHyperlink("http://tekstai.xad.lt/", "Tekstai m🧅✔️!")})
+	t.AddAnyRow([]any{"界\n😼\n👨‍👩‍👧‍👦☺️\n🟃🟟e\n\u0301"})
 	t.SetCellFormatter(
 		0,
 		0,
