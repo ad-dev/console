@@ -54,11 +54,19 @@ var UTFRangesList = []UTFRange{
 			unicode.Han, // CJK Unified Ideographs (e.g., 世, 界)
 			{
 				R32: []unicode.Range32{
-					{0x1F310, 0x1F335, 1},
+
+					{0x1F0CF, 0x1F0CF, 1}, // 🃏
+					{0x1F191, 0x1F19A, 1}, // 🆑..🆚
+					{0x1F300, 0x1F30F, 1}, // 🌀..🌏
+					{0x1F310, 0x1F320, 1}, //
+					{0x1F32D, 0x1F335, 1}, //
+					{0x1F337, 0x1F350, 1}, //
+					{0x1F550, 0x1F567, 1}, // clock faces
 				},
 			},
 			{
 				R16: []unicode.Range16{ // Miscellaneous Symbols, Dingbats & Fullwidth ASCII/Punctuation
+					{0x231A, 0x231B, 1}, // ⌚⌛
 					{0x23E9, 0x23EB, 1}, // ⏩⏪⏫
 					{0x23F0, 0x23F0, 1},
 					{0x23F3, 0x23F3, 1},
@@ -99,7 +107,10 @@ var UTFRangesList = []UTFRange{
 			},
 			{
 				R32: []unicode.Range32{
+					{0x1F18E, 0x1F18E, 1}, // 🆎
 					{0x1F411, 0x1F437, 1},
+					{0x1F4FF, 0x1F53D, 1}, // includes 🔑
+					{0x1F5FB, 0x1F64F, 1}, // includes emoticons 😀..🙏
 				},
 			},
 		},
