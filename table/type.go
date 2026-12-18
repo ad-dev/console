@@ -45,7 +45,4 @@ type AsciiTable struct {
 	borderInbetweenRows []console.TableCell
 }
 
-type (
-	AnyValue    struct{ V any }
-	ValueChange struct{ V1, V2 any }
-)
+type ValueChange struct{ V0, V1 any }

@@ -508,8 +508,9 @@ func (t *AsciiTable) Display() error {
 		t.displayBorder(1, maxRowLen, colWidths, t.styleHeader)
 	}
 	for i := range t.rows {
+		t.rows[i] = t.alignRow(t.rows[i], maxRowLen, PadRight)
 		t.displayRow(i,
-			t.alignRow(t.rows[i], maxRowLen, PadRight),
+			t.rows[i],
 			colWidths, t.defaultPadding, t.styleBody)
 		if (t.addRowDiv || t.addBorderInbetweenRows(i)) && (i < len(t.rows)-1) {
 			t.displayBorder(i+1, maxRowLen, colWidths, t.styleBody)
@@ -749,41 +750,35 @@ func (t *AsciiTable) addBorderInbetweenRows(rowIndex int) bool {
 	fc := false
 	afc := true
 	var cv0, cv1 string
-	var cvf0, cvf1 bool
 
 	for _, tc := range t.borderInbetweenRows {
 		fc = false
 		switch vt := tc.Value().(type) {
 		case ValueChange:
+			if rowIndex < len(t.rows) && tc.Column() < len(t.rows[rowIndex]) {
+				cv0 = t.rows[rowIndex][tc.Column()]
+
+			}
+
+			if rowIndex+1 < len(t.rows) && tc.Column() < len(t.rows[rowIndex+1]) {
+				cv1 = t.rows[rowIndex+1][tc.Column()]
+
+			}
+
 			if tc.Row() != AnyIndex && tc.Column() != AnyIndex {
-				if tc.Row() == rowIndex && len(t.rows) > rowIndex && len(t.rows[rowIndex]) > tc.Column() {
-					cv0 = t.rows[rowIndex][tc.Column()]
-					cvf0 = true
-				}
-
-				if tc.Row() == rowIndex && len(t.rows) > rowIndex+1 && len(t.rows[rowIndex+1]) > tc.Column() {
-					cv1 = t.rows[rowIndex+1][tc.Column()]
-					cvf1 = true
-				}
-
-				if vt.V1 == nil && vt.V2 == nil && cvf0 && cvf1 && cv0 != cv1 {
-					fc = true
-				}
-
+				fc = vt.isDifferent(cv0, cv1)
 			} else if tc.Column() == AnyIndex {
 				if (rowIndex == tc.Row() || tc.Row() == AnyIndex) && len(t.rows) > rowIndex+1 {
 					for ci, col := range t.rows[rowIndex] {
-						if col != t.rows[rowIndex+1][ci] {
+						if vt.isDifferent(col, t.rows[rowIndex+1][ci]) {
 							fc = true
 							break
 						}
 					}
 				}
 			} else if tc.Row() == AnyIndex && tc.Column() != AnyIndex {
-				if len(t.rows) > rowIndex+1 && len(t.rows[rowIndex]) > tc.Column() && len(t.rows[rowIndex+1]) > tc.Column() &&
-					t.rows[rowIndex][tc.Column()] != t.rows[rowIndex+1][tc.Column()] {
-					fc = true
-				}
+				fc = vt.isDifferent(cv0, cv1)
+
 			}
 		default:
 		}

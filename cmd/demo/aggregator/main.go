@@ -27,8 +27,8 @@ func main() {
 	t.AddAnyRow([]any{aggregator.MinVertcally().SetPrecision(3)})
 	t.AddAnyRow([]any{aggregator.MaxVertcally().SetPrecision(3)})
 	t.AddAnyRow([]any{"mmmmmmmmmmmmmmmmmmmmmmmmmmm"})
-	t.AddAnyRow([]any{"mmmmmmmmmmm", "2"})
-	t.AddAnyRow([]any{"mmmmmmmmmmmm", "3"})
+	t.AddAnyRow([]any{"5", "2"})
+	t.AddAnyRow([]any{"mmmmmmmmmmmm", "3", "h", "123"})
 	t.AddAnyRow([]any{"mxm!"})
 	t.AddAnyRow([]any{"m🧅😀🧅世界😼m!"})
 	t.AddAnyRow([]any{"mmmmm🐕🦓"})
@@ -52,9 +52,10 @@ func main() {
 	fmt.Println(t.ThemeName())
 
 	t.AddBorderInbetweenRowsIf(
-		table.NewCell(table.AnyIndex, 0, table.ValueChange{}),
-		table.NewCell(table.AnyIndex, 1, table.ValueChange{}),
-		table.NewCell(table.AnyIndex, 2, table.ValueChange{}),
+		table.NewCell(table.AnyIndex, 0, table.ValueChange{V0: "5"}), // border when value changes from 5 to any
+		table.NewCell(table.AnyIndex, 1, table.ValueChange{}),        //AND any value change
+		table.NewCell(table.AnyIndex, 2, table.ValueChange{}),        //AND any value change
+		table.NewCell(table.AnyIndex, 3, table.ValueChange{}),        //AND any value change
 	)
 
 	mcwStr := fmt.Sprint(maxColumnWidth)
