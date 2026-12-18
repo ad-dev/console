@@ -51,10 +51,7 @@ var UTFRangesList = []UTFRange{
 
 	{
 		Ranges: []*unicode.RangeTable{
-			//unicode.Han, // CJK Unified Ideographs (e.g., 世, 界)
-			//unicode.Hiragana, // Japanese Hiragana
-			//unicode.Katakana, // Japanese Katakana
-			//unicode.Hangul,   // Korean Hangul
+			unicode.Han, // CJK Unified Ideographs (e.g., 世, 界)
 			{
 				R32: []unicode.Range32{
 					{0x1F310, 0x1F335, 1},
@@ -62,11 +59,41 @@ var UTFRangesList = []UTFRange{
 			},
 			{
 				R16: []unicode.Range16{ // Miscellaneous Symbols, Dingbats & Fullwidth ASCII/Punctuation
-
 					{0x23E9, 0x23EB, 1}, // ⏩⏪⏫
+					{0x23F0, 0x23F0, 1},
+					{0x23F3, 0x23F3, 1},
+					{0x25FD, 0x25FE, 1},
+					{0x2614, 0x2615, 1},
+					{0x2648, 0x2653, 1},
+					{0x267F, 0x267F, 1},
+					{0x2693, 0x2693, 1},
+					{0x26A1, 0x26A1, 1},
+					{0x26AA, 0x26AB, 1},
+					{0x26BD, 0x26BE, 1},
+					{0x26C4, 0x26C5, 1},
+					{0x26CE, 0x26CE, 1},
+					{0x26D4, 0x26D4, 1},
+					{0x26EA, 0x26EA, 1},
+					{0x26F2, 0x26F3, 1},
+					{0x26F5, 0x26F5, 1},
+					{0x26FA, 0x26FA, 1},
+					{0x26FD, 0x26FD, 1},
 					{0x2705, 0x2705, 1}, // ✅
+					{0x2728, 0x2728, 1},
+					{0x274C, 0x274C, 1},
 					{0x274E, 0x274E, 1}, // ❎
-					{0xFF01, 0xFF60, 1},
+					{0x2753, 0x2755, 1},
+					{0x2757, 0x2757, 1},
+					{0x2795, 0x2797, 1},
+					{0x27B0, 0x27B0, 1},
+					{0x27BF, 0x27BF, 1},
+					{0x2B1B, 0x2B1C, 1},
+					{0x2B50, 0x2B50, 1},
+					{0x2B55, 0x2B55, 1},
+					{0x3041, 0x3096, 1}, // Kana, Bopomofo, Hangul compatibility jamo, CJK letters
+					{0x309D, 0x30FF, 1}, // Hiragana / Katakana
+					{0xAC00, 0xD7A3, 1}, // Hangul syllables
+					{0xFF01, 0xFF60, 1}, // wide digits / letters
 					{0xFFE0, 0xFFE6, 1},
 				},
 			},
