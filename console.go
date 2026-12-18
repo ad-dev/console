@@ -109,8 +109,11 @@ var UTFRangesList = []UTFRange{
 				R32: []unicode.Range32{
 					{0x1F18E, 0x1F18E, 1}, // 🆎
 					{0x1F411, 0x1F437, 1},
+					{0x1F466, 0x1F469, 1}, // 👦👧👨👩
 					{0x1F4FF, 0x1F53D, 1}, // includes 🔑
 					{0x1F5FB, 0x1F64F, 1}, // includes emoticons 😀..🙏
+					{0x1F993, 0x1F993, 1}, // 🦓
+					{0x1F9C5, 0x1F9C5, 1}, // 🧅
 				},
 			},
 		},
